@@ -27,52 +27,14 @@ Cada estudiante tiene `id` (UUID), `name`, `email`, `age`, `createdAt` y `update
 
 Cada mascota tiene `id` (UUID), `studentId`, `name`, `species`, `age` (opcional), `createdAt` y `updatedAt`. Solo puede operar sobre su estudiante dueño.
 
-Las respuestas devuelven los datos crudos, sin envoltorios. Los errores de validación usan el formato nativo de FastAPI (`422`) y las excepciones HTTP los códigos estándar (`404`, `409`).
+### Estándar de Respuesta JSON
 
-## Contexto técnico
+Todas las respuestas de la API (tanto exitosas como errores) responden bajo el esquema unificado `ApiResponse`:
 
-- **Backend**: FastAPI
-- **Almacenamiento**: en memoria (sin persistencia)
-- **Validación**: Pydantic v2
-- **Gestor de dependencias**: uv
-- **Documentación**: Swagger en `/docs`
-
-## Ejecución local
-
-1. Instalar dependencias:
-
-    ```bash
-    make install
-    ```
-
-    O directamente con uv:
-
-    ```bash
-    uv sync
-    ```
-
-2. Levantar el servidor en modo desarrollo:
-
-    ```bash
-    make dev
-    ```
-
-    O usando uv:
-
-    ```bash
-    uv run uvicorn app.main:app --reload --host 0.0.0.0 --port 3000
-    ```
-
-La aplicación queda disponible en:
-
-- `http://localhost:3000`
-- `http://localhost:3000/docs`
-
-## Comandos útiles
-
-- `make install` — sincroniza dependencias con uv
-- `make dev` — arranca uvicorn en modo reload
-- `make lint` — ejecuta Ruff (con autocorrección)
-- `make format` — formatea el código con Ruff
-- `make format-check` — verifica el formato
-- `make clean` — elimina `.venv`, cachés y artefactos
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "Mensaje descriptivo de la operación",
+  "data": { ... }
+}
